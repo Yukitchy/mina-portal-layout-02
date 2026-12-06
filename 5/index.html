@@ -1,0 +1,18 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>案5 左に3画面の札を立てる | 統合ポータル SEOボード寄せ</title><link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/seo.css"><style>.lay{display:grid;grid-template-columns:280px 1fr;gap:14px;align-items:start}
+.rail{position:sticky;top:16px;display:flex;flex-direction:column;gap:10px}
+.rail .tk{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;border:0;font:inherit;color:inherit;padding:14px 16px;border-left:6px solid transparent}
+.rail .tk[aria-pressed=true]{border-left-color:var(--accent)}
+.rail .tk b{font-size:15px;font-weight:900}.rail .tk .en{font-size:11px;letter-spacing:.2em;color:var(--faint);font-weight:700;display:block}
+.rail .tk .v{font-family:Archivo,sans-serif;font-size:34px;font-weight:900;line-height:1}.rail .tk .v.red{color:var(--accent)}
+.rail .who{margin:0;max-width:none}
+.rail .gobtn{padding:11px}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.rail{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rail .tk{grid-template-columns:1fr;padding:10px 12px}.rail .tk .en{display:none}.rail .tk .v{font-size:26px}.rail .who,.rail .gobtn,.rail .gonote{grid-column:span 3}}</style></head><body>
+<div class="wrap" id="app"></div>
+<script src="../data.js"></script><script src="../shared/core.js"></script>
+<script>P.mount(k=>{app.innerHTML=P.header('ダッシュボード','Portal — Yuki')+
+`<div class="lay"><nav class="rail">${P.T.map(t=>`<button class="card tk" data-tab="${t.k}" aria-pressed="${t.k==k}"><span><b>${t.n}</b><span class="en">${t.en}</span></span><span class="v ${P.C[t.k]?'red':''}">${P.C[t.k]}</span></button>`).join('')}
+${P.go(k,P.tab(k).n+'を全部GO')}<span class="gonote">着手の指示まで。送信・公開・予約確定は含まない</span>${P.who(k)}</nav>
+<div class="stack">${P.move(k,{who:false})}${P.kpis(k)}${P.body(k)}</div></div>`});</script></body></html>

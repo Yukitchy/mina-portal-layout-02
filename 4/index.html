@@ -1,0 +1,23 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>案4 判断待ちを1本の列に | 統合ポータル SEOボード寄せ</title><link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/seo.css"><style>.lay{display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start}
+.big .v{font-family:Archivo,sans-serif;font-size:64px;font-weight:900;line-height:1;color:var(--accent)}.big .v small{font-size:18px;color:var(--faint)}
+.big .gobtn{width:100%;margin-top:14px;padding:11px}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.filt button{border:1px solid var(--line);background:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:4px 12px}.filt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row .from{font-size:11px;color:var(--faint);white-space:nowrap;width:64px;flex:none}
+@media(max-width:900px){.lay{grid-template-columns:1fr}}</style></head><body>
+<div class="wrap" id="app"></div>
+<script src="../data.js"></script><script src="../shared/core.js"></script>
+<script>let f='all';const L=P.all().sort((a,b)=>(b.hot?1:0)-(a.hot?1:0));
+const draw=()=>{const rows=L.filter(x=>f=='all'||x.k==f);
+app.innerHTML=P.header('判断待ち','Portal — Yuki')+`<div class="stack">${P.move('mail')}
+<div class="lay"><div class="stack"><section class="card big"><h2>きょうの判断待ち</h2><div class="v">${P.TOTAL}<small> 件</small></div>
+${P.T.map(t=>`<div class="goal"><div class="gt"><span class="gl">${t.n}</span><span class="gv">${P.C[t.k]}<small> 件</small></span></div><div class="bar"><i class="${P.C[t.k]?'red':''}" style="width:${P.C[t.k]/P.TOTAL*100}%"></i></div></div>`).join('')}
+${P.go('', '3画面まとめてGO')}<p class="gonote" style="margin-top:6px">着手の指示まで。送信・公開・予約確定は含まない</p></section>
+<section class="card"><h2>順位表の今</h2>${P.kpiData('rank').slice(0,2).map(x=>`<div class="row"><span class="ti">${x.lb}</span><span class="rt"><b class="num" style="font-size:17px;color:${x.red?'var(--accent)':'inherit'}">${x.v}</b> ${x.s.split('／')[1]}</span></div>`).join('')}<div class="row"><span class="ti">GO待ちの提案</span><span class="rt">0件 ・ 着地待ち ${D.rank.waiting}件</span></div></section></div>
+<section class="card"><h2>上から順に <span class="cnt red">${rows.length}</span><span class="note">要ログイン → メール室 → 記事別人気</span></h2>
+<div class="filt"><button data-f="all" aria-pressed="${f=='all'}">すべて ${P.TOTAL}</button>${P.T.map(t=>`<button data-f="${t.k}" aria-pressed="${f==t.k}">${t.n} ${P.C[t.k]}</button>`).join('')}</div>
+${rows.map(x=>P.mailRow(x).replace('<div class="row">',`<div class="row"><span class="from">${P.tab(x.k).n}</span>`)).join('')||'<div class="empty"><b>0件</b></div>'}</section></div></div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){f=b.dataset.f;draw()}});draw();</script></body></html>

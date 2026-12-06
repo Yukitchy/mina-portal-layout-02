@@ -1,0 +1,113 @@
+/* SEOボード（順位表 :4306）のデザイン言語をそのまま写したもの。5案共通。値は実物のCSSから。
+   変えたのは1点だけ：10〜10.5pxの小文字を11pxに底上げ（12px未満を減らす） */
+:root{--ink:#191919;--sub:#6d6a63;--mute:#8a867e;--faint:#a19d95;--line:#e3e1db;--rule:#f0eee9;--paper:#f2f1ec;--well:#f7f6f2;--accent:#e0342b;--white:#fff;
+ --shadow:0 1px 3px rgba(20,20,20,.07),0 4px 14px rgba(20,20,20,.05)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:"Zen Kaku Gothic New","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--paper);font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:var(--ink)}
+.num,.en{font-family:"Archivo","Zen Kaku Gothic New",sans-serif}
+.wrap{max-width:1376px;margin:0 auto;padding:20px 24px 28px}
+
+/* 見出し：太い日本語＋字間の広い英字 */
+header.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 4px 12px}
+header.top .t{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+header.top h1{font-size:24px;font-weight:900;letter-spacing:.03em}
+.eyebrow{font-family:"Archivo",sans-serif;font-size:11px;letter-spacing:.28em;color:var(--mute);font-weight:700;text-transform:uppercase}
+.meta{font-size:11px;color:var(--sub)}
+
+/* カード */
+.card{background:var(--white);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}
+.card h2{display:flex;align-items:baseline;gap:9px;font-size:15px;font-weight:900;margin-bottom:10px;flex-wrap:wrap}
+.cnt{background:var(--ink);color:#fff;font-size:11px;padding:1px 8px;border-radius:999px;font-weight:700}
+.cnt.red{background:var(--accent)}
+.card h2 .note{margin-left:auto;font-size:11px;font-weight:500;color:var(--faint)}
+
+/* 今日の1手（主役カード） */
+.move{display:flex;align-items:center;gap:18px;border-left:6px solid var(--accent);flex-wrap:wrap}
+.move .lb{font-size:11px;font-weight:900;color:var(--accent);letter-spacing:.12em;white-space:nowrap}
+.move .kw{font-size:24px;font-weight:900;line-height:1.3}
+.move .kw.en{font-family:"Archivo",sans-serif}
+.move .mst{font-size:12.5px;color:var(--sub);white-space:nowrap}
+.move .mst b{color:var(--ink);font-size:16px;font-family:"Archivo",sans-serif}
+
+/* 担当キャラの吹き出し */
+.who{position:relative;margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--well);border-radius:10px;padding:8px 14px 8px 12px;max-width:460px}
+.who p{font-size:11.5px;line-height:1.5;color:#55534e}
+.who p b{color:var(--ink);display:block;font-size:11px}
+.who .ic{position:relative;flex:none}
+.who img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;display:block;background:#e9e6df}
+.who .q{position:absolute;top:-4px;left:-4px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900}
+
+/* 指標カード */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{padding:13px 18px 11px}
+.kpi .lb{font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.1em}
+.kpi .v{font-family:"Archivo",sans-serif;font-size:32px;font-weight:900;line-height:1.2}
+.kpi .v.red{color:var(--accent)}
+.kpi .v small{font-size:14px;color:var(--faint);font-weight:700;margin-left:2px}
+.kpi .s{font-size:11px;color:var(--sub)}
+
+/* 行 */
+.row{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:none}
+.row .main{min-width:0;flex:1}
+.row .rt{margin-left:auto;text-align:right;white-space:nowrap;font-size:12px;color:var(--sub)}
+.row .ti{font-weight:700;font-size:13px}
+.sub{color:var(--faint);font-size:11px}
+.rk{font-family:"Archivo",sans-serif;font-weight:900;font-size:17px;width:44px;flex:none}
+.tag{display:inline-block;background:var(--rule);color:#55534e;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;flex:none}
+.tag.red{background:var(--accent);color:#fff}
+.tag.ink{background:var(--ink);color:#fff}
+
+/* 採点バー */
+.goal{padding:7px 0;border-bottom:1px solid var(--rule)}
+.goal:last-child{border-bottom:none}
+.goal .gt{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.goal .gl{font-size:12px;font-weight:700}
+.goal .gv{font-family:"Archivo",sans-serif;font-size:19px;font-weight:900}
+.goal .gv small{font-size:12px;color:var(--faint)}
+.bar{height:5px;background:var(--rule);border-radius:3px;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.bar i.red{background:var(--accent)}
+
+/* 切替（SEOボードの 日/週/月/全体 と同じ部品） */
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{font-weight:900;font-size:13px;padding:6px 16px;border:0;background:var(--white);color:var(--ink);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg .c{font-family:"Archivo",sans-serif;font-size:12px;min-width:20px;height:18px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;display:inline-grid;place-items:center}
+.seg .c.z{background:var(--line);color:var(--sub)}
+
+/* 全部GO */
+.gobtn{border:0;background:var(--ink);color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:8px 18px;white-space:nowrap}
+.gobtn:disabled{background:var(--line);color:var(--faint);cursor:default}
+.gonote{font-size:11px;color:var(--faint)}
+.mini{border:1px solid var(--line);background:var(--white);border-radius:999px;font-size:11px;font-weight:700;padding:3px 10px;color:var(--ink);white-space:nowrap}
+
+/* 記事サムネ */
+.arts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.art{padding:10px 10px 12px;display:flex;flex-direction:column;gap:7px}
+.art .ph{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--well)}
+.art .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.art .ph b{position:absolute;top:0;left:0;background:var(--white);font-family:"Archivo",sans-serif;font-weight:900;font-size:17px;padding:4px 10px 4px 8px;border-bottom-right-radius:10px}
+.art .ph b.red{color:var(--accent)}
+.art .ttl{font-size:12px;font-weight:700;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+.art .st{display:flex;gap:12px;border-top:1px solid var(--rule);padding-top:7px}
+.art .st div{font-size:11px;color:var(--mute)}
+.art .st b{display:block;font-family:"Archivo",sans-serif;font-size:17px;font-weight:900;color:var(--ink);line-height:1.1}
+.art .st b.red{color:var(--accent)}
+
+.empty{padding:18px 0 6px}
+.empty b{font-size:15px;font-weight:900;display:block}
+.empty p{font-size:12px;color:var(--sub);margin-top:4px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.who{margin-left:0;max-width:none;width:100%}.wrap{padding:16px 14px 24px}.arts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.move .kw{font-size:19px}.kpi .v{font-size:26px}header.top h1{font-size:20px}.arts{gap:10px}}
+.h2x{display:flex;align-items:baseline;gap:9px;font-size:15px;font-weight:900;margin:8px 4px 10px}
+.h2x .note,.h2x .en{font-size:11px;font-weight:500;color:var(--faint)}
+.h2x .no{font-family:"Archivo",sans-serif;color:var(--accent);font-size:12px;font-weight:900}
+.row>.tag{min-width:76px;text-align:center}

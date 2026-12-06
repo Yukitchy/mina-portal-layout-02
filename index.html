@@ -1,0 +1,53 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>統合ポータル 見た目5案（SEOボード寄せ）</title><link rel="icon" href="favicon.svg">
+<meta property="og:title" content="統合ポータル 見た目5案（SEOボード寄せ）"><meta property="og:image" content="https://yukitchy.github.io/mina-portal-layout-02/thumbs/1-pc.jpg"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/seo.css"><style>
+.spec ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:4px 28px}
+.spec li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:12.5px}
+.spec li b{width:110px;flex:none;font-weight:900}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:3px;border:1px solid var(--line)}
+.an{display:grid;grid-template-columns:1fr 168px;gap:16px;align-items:start}
+.an .hd{grid-column:span 2;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.an .no{font-family:Archivo,sans-serif;font-size:40px;font-weight:900;color:var(--accent);line-height:1}
+.an h2{margin:0;font-size:20px}
+.an .pr{font-size:12.5px;color:var(--sub)}
+.an .pr b{color:var(--ink)}
+.an .open{margin-left:auto;text-decoration:none}
+.an img{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+.an figure{margin:0}.an figcaption{font-size:11px;color:var(--faint);margin-top:4px;letter-spacing:.1em;font-family:Archivo,sans-serif}
+@media(max-width:900px){.spec ul{grid-template-columns:1fr}.an{grid-template-columns:1fr 34%}}
+@media(max-width:600px){.an .hd .open{margin-left:0}}
+</style></head><body><div class="wrap stack">
+<header class="top"><div class="t"><h1>統合ポータル 見た目5案</h1><span class="eyebrow">Portal layout — SEO board style</span></div><div class="meta">2026-12-06 ／ 赤瀬ミナ ／ 中身は本物の数字（12/6時点のスナップショット）</div></header>
+
+<section class="card move"><div><div class="lb">選んでほしいこと</div><div class="kw">番号を1つ</div></div><div class="mst">5案とも<b>SEOボードと同じ部品</b><br>違いは<b>並べ方と優先順位</b>だけ</div>
+<div class="who"><div class="ic"><span class="q">?</span><img src="img/mina.webp" alt="赤瀬ミナ" onerror="this.src='img/rin.webp'"></div><p><b>赤瀬ミナ</b>前回は部品を似せただけで骨組みが別物でした。今回は順位表のCSSの数値をそのまま写して、5案ともその上に組んでいます。</p></div></section>
+
+<section class="card spec"><h2>SEOボードから引き継いだもの<span class="note">:4306 の実物CSSの値をそのまま使用</span></h2><ul>
+<li><b>背景</b><span><i class="sw" style="background:#f2f1ec"></i>生成り #f2f1ec ／ 文字 #191919 ／ 差し色 <i class="sw" style="background:#e0342b"></i>#e0342b の1色だけ</span></li>
+<li><b>見出し</b><span>日本語 24px 太字900＋英字 11px 字間0.28em の灰色サブタイトル、右端に小さく更新時刻</span></li>
+<li><b>カード</b><span>白・角丸14px・薄い二重の影（1px/3px＋4px/14px）・内側 16×18px</span></li>
+<li><b>今日の1手</b><span>左に赤6pxの帯、赤の小ラベル、主役の語を24px太字、右に数字2つ</span></li>
+<li><b>担当キャラ</b><span>右上の薄いグレーの吹き出し、40pxの丸顔＋赤い「?」。メール室=番匠マキ、順位表・記事=早乙女リン</span></li>
+<li><b>指標カード</b><span>4枚並び・ラベル字間0.1em・数字 Archivo 32px 太字、一番大事な1つだけ赤</span></li>
+<li><b>行・採点</b><span>#f0eee9 の細い罫線、Archivo の順位数字、5pxの進捗バー（達成は赤）</span></li>
+<li><b>切替</b><span>推移グラフの「日／週／月／全体」の黒枠ピルを、そのままタブに転用</span></li>
+<li><b>余白</b><span>最大幅1376px・カード間14px・900px以下で1列／指標は2列（実物と同じ区切り）</span></li>
+<li><b>書体</b><span>Zen Kaku Gothic New＋数字と英字は Archivo。変えたのは10px台の文字を11pxに上げた1点だけ</span></li>
+</ul></section>
+
+<div id="list" class="stack"></div>
+<p class="meta" style="padding:0 4px">全部GOはどの案も「着手の指示まで。メール送信・公開・Schedule確定は含まない」の線引きのまま。見本なので押しても実行しません。人名は頭文字、メールアドレスは外しています。</p>
+</div>
+<script>
+const A=[
+[1,'今日の1手を頭に','SEOボードの骨組みそのまま。上のピルでタブを切り替えると、どの画面も「1手 → 指標4枚 → 中身」の同じ順で出る','1手 ＞ 指標 ＞ 一覧'],
+[2,'指標カードで切り替える','指標カードの4枚を「メール室11／順位表0／記事1／合計12」にして、そのカードがタブを兼ねる。件数が一番先に目に入る','件数 ＞ 1手 ＞ 一覧'],
+[3,'3画面を横に並べる','タブをやめて3画面を縦の列で並べる。全体の1手は一番上に1枚だけ。PCは切り替えなしで全部見える、スマホは縦に積む','全体の量 ＞ 各画面の上位'],
+[4,'判断待ちを1本の列に','3画面の判断待ち12件を1本のリストにまとめ、要ログインを先頭に並べる。左に合計と画面別の内訳バー','やること順 ＞ 画面の区別'],
+[5,'左に3画面の札を立てる','左に3枚の札（件数つき）を縦に立て、選んだ画面を右に大きく出す。スマホでは札が上に3列で並ぶ','画面の選択 ＞ 1手 ＞ 指標']];
+list.innerHTML=A.map(([n,t,d,p])=>`<section class="card an"><div class="hd"><span class="no">${n}</span><h2>${t}</h2><span class="pr">優先順位 <b>${p}</b></span><a class="gobtn open" href="${n}/">触ってみる →</a></div>
+<div><p style="font-size:13px;margin-bottom:10px">${d}</p><figure><a href="${n}/"><img loading="lazy" src="thumbs/${n}-pc.jpg" alt="案${n} PC"></a><figcaption>PC 1440</figcaption></figure></div>
+<figure><a href="${n}/"><img loading="lazy" src="thumbs/${n}-sp.jpg" alt="案${n} スマホ"></a><figcaption>PHONE 390</figcaption></figure></section>`).join('');
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>案2 指標カードで切り替える | 統合ポータル SEOボード寄せ</title><link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/seo.css"><style>.tk{text-align:left;border:0;font:inherit;color:inherit;position:relative;outline:2px solid transparent;transition:outline-color .15s}
+.tk[aria-pressed=true]{outline-color:var(--ink)}
+.tk .en{font-size:11px;letter-spacing:.2em;color:var(--faint);font-weight:700}
+.tk .unit{font-size:14px;color:var(--faint);font-weight:700}
+.tk:not([aria-pressed=true]):hover{outline-color:var(--line)}
+.tot{background:var(--ink);color:#fff}.tot .lb,.tot .s{color:#bdb9b0}.tot .v{color:#fff}
+.tot .gobtn{background:#fff;color:var(--ink);margin-top:6px}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(3,1fr);gap:8px}.tk{padding:10px 12px}.tk .s{display:none}.tk .v{font-size:26px}.tot{grid-column:span 3;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tot .gobtn{margin:0 0 0 auto}}</style></head><body>
+<div class="wrap" id="app"></div>
+<script src="../data.js"></script><script src="../shared/core.js"></script>
+<script>P.mount(k=>{app.innerHTML=P.header('ダッシュボード','Portal — Yuki')+
+`<div class="stack"><div class="kpis">${P.T.map(t=>`<button class="card kpi tk" data-tab="${t.k}" aria-pressed="${t.k==k}"><div class="lb">${t.n}</div><div class="v ${P.C[t.k]?'red':''}">${P.C[t.k]}<span class="unit">件</span></div><div class="s">${t.unit}</div></button>`).join('')}
+<div class="card kpi tot"><div><div class="lb">判断待ち 合計</div><div class="v">${P.TOTAL}<span class="unit">件</span></div></div>${P.go(k,P.tab(k).n+'を全部GO')}</div></div>
+${P.move(k)}${P.body(k)}</div>`});</script></body></html>
